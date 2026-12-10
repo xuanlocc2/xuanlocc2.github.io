@@ -257,13 +257,13 @@
   <video controls preload="none" poster="bhyt-demo.jpg" width="1920" height="1080">
     <source src="bhyt-demo.mp4" type="video/mp4">
   </video>
-  <p class="caption">5-minute team demo in Vietnamese with subtitles, synthetic patient data. The product is called OrderLens in the video.</p>
+  <p class="caption">5-minute demo by our 2-person team, in Vietnamese with subtitles, synthetic patient data. The product is called OrderLens in the video; the screens are from my prototype.</p>
   <p><strong>Discovery.</strong> We spent days on site, interviewed doctors, nurses, and front desk staff, and mapped 18 patient flows and 31 bottlenecks. The top pain: doctors tick health-insurance (BHYT) coverage for ~3,000 lab and imaging services from memory or an Excel file, and wrong ticks are rejected months later.</p>
   <p><strong>Pivot.</strong> The first idea, an audit tool for insurance staff, had no user: the hospital has no such team. I moved the product to the doctor's ordering screen, the one place where an error can still be fixed before the claim goes out.</p>
   <p><strong>The product.</strong> Each ordered line gets one of four states (eligible, eligible with evidence the AI found, needs review, not covered), a one-line reason, and a "Why?" panel with the legal text and a clause-by-clause checklist. The doctor always confirms. Overriding a warning asks for a quick reason and never blocks.</p>
   <ul>
     <li>Rules from health-ministry circulars live in YAML (parsed from the official PDFs with PyMuPDF). The code holds no thresholds, and every value records its source.</li>
-    <li>An LLM reads only the free-text clauses of the anonymized exam note. Each quote must match the note word for word, or the clause counts as not found. AI alone can never mark a line eligible or not covered.</li>
+    <li>An LLM reads only the free-text clauses of the anonymized exam note. The request runs three times in parallel, and a clause counts only if all three runs find it. Each quote must match the note word for word, or the clause counts as not found. AI alone can never mark a line eligible or not covered.</li>
     <li>Missing data gives "needs review", never "eligible". Every decision goes to an append-only log. Wrote the PRD (14 acceptance criteria) and ~55 test cases.</li>
   </ul>
   <p><a href="https://github.com/xuanlocc2/health-insurance-order-assistant">Code and documents</a></p>
