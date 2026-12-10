@@ -96,6 +96,8 @@
   .detail li { margin-bottom: 8px; }
   .detail li::marker { color: var(--accent); }
   .detail .chips { padding-left: 0; }
+  .detail video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #000; margin: 4px 0 6px; }
+  .caption { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
   .close { float: right; font: inherit; font-size: 1.4rem; line-height: 1; background: none; border: none; color: var(--muted); cursor: pointer; padding: 4px 8px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; }
   .chips li { margin: 0; font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; background: #fff; }
@@ -190,7 +192,7 @@
       <li>Top 10 project, AI in Action Cohort 4
         <small>PACC, as team lead and Product Owner of a team of 4. ~320 of 548 commits. <a href="https://github.com/xuanlocc2/pacc-babycare">[Code]</a> <a href="https://drive.google.com/file/d/1Roisg5CD41TOwvBu0LtD9lpnG861EodC/view">[Demo video]</a></small></li>
       <li>On-site discovery at the Pediatrics Center, Vinmec Times City
-        <small>18 patient flows and 31 bottlenecks mapped (2-person team), then a pivot to the doctor's ordering screen. <a href="https://github.com/xuanlocc2/health-insurance-order-assistant">[Code]</a></small></li>
+        <small>18 patient flows and 31 bottlenecks mapped (2-person team), then a pivot to the doctor's ordering screen. <a href="https://github.com/xuanlocc2/health-insurance-order-assistant">[Code]</a> <a href="bhyt-demo.mp4">[Demo video]</a></small></li>
     </ul>
   </section>
 
@@ -251,6 +253,11 @@
   <p class="label orange">VinUni × Vinmec AI Sprint · FDE intern</p>
   <h3 id="bhyt-title">BHYT Order Assistant: insurance check at the moment a doctor orders tests</h3>
   <p class="meta">Oct – Dec 2026 · Pediatrics Center, Vinmec Times City · 2-person team, I led the solution</p>
+  <!-- Video demo: preload="none" để không tải 27 MB khi mở trang -->
+  <video controls preload="none" poster="bhyt-demo.jpg" width="1920" height="1080">
+    <source src="bhyt-demo.mp4" type="video/mp4">
+  </video>
+  <p class="caption">5-minute team demo in Vietnamese with subtitles, synthetic patient data. The product is called OrderLens in the video.</p>
   <p><strong>Discovery.</strong> We spent days on site, interviewed doctors, nurses, and front desk staff, and mapped 18 patient flows and 31 bottlenecks. The top pain: doctors tick health-insurance (BHYT) coverage for ~3,000 lab and imaging services from memory or an Excel file, and wrong ticks are rejected months later.</p>
   <p><strong>Pivot.</strong> The first idea, an audit tool for insurance staff, had no user: the hospital has no such team. I moved the product to the doctor's ordering screen, the one place where an error can still be fixed before the claim goes out.</p>
   <p><strong>The product.</strong> Each ordered line gets one of four states (eligible, eligible with evidence the AI found, needs review, not covered), a one-line reason, and a "Why?" panel with the legal text and a clause-by-clause checklist. The doctor always confirms. Overriding a warning asks for a quick reason and never blocks.</p>
@@ -269,6 +276,9 @@
     b.addEventListener('click', () => document.getElementById(b.dataset.open).showModal()));
   document.querySelectorAll('dialog').forEach(d =>
     d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+  // Đóng popup thì dừng video
+  document.querySelectorAll('dialog').forEach(d =>
+    d.addEventListener('close', () => d.querySelectorAll('video').forEach(v => v.pause())));
 </script>
 </body>
 </html>
