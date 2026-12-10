@@ -45,15 +45,18 @@
   .name { text-align: center; font-size: 20px; font-weight: 500; letter-spacing: -.02em; line-height: 1.3; margin: 0; }
   .role { text-align: center; font-size: 13px; color: var(--muted); margin: 4px 0 0; }
   .side-block { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 18px; }
-  nav a { display: block; padding: 8px 12px; border: 1px solid transparent; border-radius: var(--radius);
+  nav a { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid transparent; border-radius: var(--radius);
           color: var(--fg); text-decoration: none; font-size: 13.5px; font-weight: 500; }
   nav a:hover { background: #fff; border-color: var(--line); }
   .side-list { list-style: none; margin: 0; padding: 0; }
-  .side-list button, .side-list a { display: flex; justify-content: space-between; align-items: center; width: 100%;
+  .side-list button, .side-list a { display: flex; gap: 10px; align-items: center; width: 100%;
           padding: 7px 12px; border: 0; border-radius: var(--radius); background: none; font: 500 13px var(--sans);
           color: var(--fg); text-decoration: none; cursor: pointer; text-align: left; }
   .side-list button:hover, .side-list a:hover { background: #fff; }
-  .pill { font-size: 10.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; background: #fff; }
+  .i { width: 14px; height: 14px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2;
+       stroke-linecap: round; stroke-linejoin: round; color: var(--muted); transition: color .15s; }
+  nav a:hover .i, .side-list :hover > .i { color: var(--accent); }
+  .pill { font-size: 10.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; background: #fff; margin-left: auto; white-space: nowrap; }
 
   /* Cột chính */
   main { max-width: 860px; width: 100%; margin: 0 auto; padding: 44px 40px 32px; }
@@ -83,7 +86,7 @@
 
   footer { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 18px; display: flex; flex-wrap: wrap;
            justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--muted); }
-  footer a { color: var(--muted); margin-left: 14px; }
+  footer a { color: var(--muted); margin-left: 14px; display: inline-flex; align-items: center; gap: 5px; }
 
   /* Popup chi tiết project */
   dialog { border: 1px solid var(--line); border-radius: 14px; padding: 0; max-width: 760px; width: calc(100% - 32px);
@@ -114,6 +117,19 @@
 </style>
 </head>
 <body>
+<!-- Icons: Lucide (ISC). Dùng: <svg class="i"><use href="#i-TÊN"/></svg> -->
+<svg style="display:none">
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+  <symbol id="i-microscope" viewBox="0 0 24 24"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></symbol>
+  <symbol id="i-baby" viewBox="0 0 24 24"><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M15 12h.01"/><path d="M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/><path d="M9 12h.01"/></symbol>
+  <symbol id="i-stethoscope" viewBox="0 0 24 24"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+</svg>
 <div class="layout">
 
 <!-- ===== CỘT TRÁI ===== -->
@@ -125,28 +141,28 @@
 
   <div class="side-block hide-sm">
     <nav aria-label="Sections">
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#highlights">Highlights</a>
-      <a href="#education">Education &amp; Skills</a>
+      <a href="#about"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>About</a>
+      <a href="#projects"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg>Projects</a>
+      <a href="#highlights"><svg class="i" aria-hidden="true"><use href="#i-award"/></svg>Highlights</a>
+      <a href="#education"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg>Education &amp; Skills</a>
     </nav>
   </div>
 
   <div class="side-block hide-sm">
     <p class="label">Projects</p>
     <ul class="side-list">
-      <li><button data-open="geopact">GeoPACT <span class="pill">Shared 1st</span></button></li>
-      <li><button data-open="pacc">PACC <span class="pill">Top 10</span></button></li>
-      <li><button data-open="bhyt">BHYT Assistant <span class="pill">Vinmec</span></button></li>
+      <li><button data-open="geopact"><svg class="i" aria-hidden="true"><use href="#i-microscope"/></svg>GeoPACT <span class="pill">Shared Top 1 · MICCAI</span></button></li>
+      <li><button data-open="pacc"><svg class="i" aria-hidden="true"><use href="#i-baby"/></svg>PACC <span class="pill">Top 10 · AI20K</span></button></li>
+      <li><button data-open="bhyt"><svg class="i" aria-hidden="true"><use href="#i-stethoscope"/></svg>BHYT Assistant <span class="pill">Vinmec</span></button></li>
     </ul>
   </div>
 
   <div class="side-block">
     <p class="label">Contact</p>
     <ul class="side-list">
-      <li><a href="mailto:nguyen.vanxuanloc1102@gmail.com">Email</a></li>
-      <li><a href="https://github.com/xuanlocc2">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/xuanlocc1">LinkedIn</a></li>
+      <li><a href="mailto:nguyen.vanxuanloc1102@gmail.com"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Email</a></li>
+      <li><a href="https://github.com/xuanlocc2"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/xuanlocc1"><svg class="i" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></li>
     </ul>
   </div>
 </aside>
@@ -164,13 +180,13 @@
     <h2>Projects</h2>
     <div class="cards">
       <button class="card" data-open="geopact">
-        <p class="label orange">MICCAI 2026 · Shared 1st place</p>
+        <p class="label orange">MICCAI 2026 BIC-MAC · Shared Top 1</p>
         <h3>GeoPACT: multimodal pseudo-CT for PET</h3>
         <p>Synthesizes whole-body CT from PET, MRI and a topogram. Organ bias cut by 53.4% vs. the baseline.</p>
         <span class="foot">2026 <b>Details ↗</b></span>
       </button>
       <button class="card" data-open="pacc">
-        <p class="label orange">Top 10 · AI in Action Cohort 4</p>
+        <p class="label orange">Top 10 · AI20K</p>
         <h3>PACC: night-time triage for parents of infants</h3>
         <p>A rule engine sets urgency; AI only reads. Team lead and Product Owner, built the core chat pipeline.</p>
         <span class="foot">Sep – Oct 2026 <b>Details ↗</b></span>
@@ -210,7 +226,7 @@
 
   <footer>
     <span>© 2026 Nguyễn Văn Xuân Lộc · Updated December 2026</span>
-    <span><a href="mailto:nguyen.vanxuanloc1102@gmail.com">Email</a><a href="https://github.com/xuanlocc2">GitHub</a><a href="https://www.linkedin.com/in/xuanlocc1">LinkedIn</a></span>
+    <span><a href="mailto:nguyen.vanxuanloc1102@gmail.com"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Email</a><a href="https://github.com/xuanlocc2"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a><a href="https://www.linkedin.com/in/xuanlocc1"><svg class="i" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></span>
   </footer>
 </main>
 </div>
@@ -218,7 +234,7 @@
 <!-- ===== CHI TIẾT PROJECT (popup) ===== -->
 <dialog id="geopact" aria-labelledby="geopact-title"><div class="detail">
   <form method="dialog"><button class="close" aria-label="Close">×</button></form>
-  <p class="label orange">MICCAI 2026 BIC-MAC Challenge · Shared 1st place</p>
+  <p class="label orange">MICCAI 2026 BIC-MAC Challenge · Shared Top 1</p>
   <h3 id="geopact-title">GeoPACT: multimodal pseudo-CT for PET attenuation correction</h3>
   <p class="meta">2026 · Undergraduate team DreamLab · Co-first author</p>
   <p>PET scans need a CT-based attenuation map to give correct numbers. GeoPACT synthesizes a whole-body pseudo-CT from non-attenuation-corrected PET, Dixon MRI, and a 2D topogram instead.</p>
@@ -233,7 +249,7 @@
 
 <dialog id="pacc" aria-labelledby="pacc-title"><div class="detail">
   <form method="dialog"><button class="close" aria-label="Close">×</button></form>
-  <p class="label orange">Top 10 project · AI in Action Cohort 4</p>
+  <p class="label orange">Top 10 · AI20K (AI in Action Cohort 4)</p>
   <h3 id="pacc-title">PACC: a night-time triage chatbot for parents of infants</h3>
   <p class="meta">Sep – Oct 2026 · Team lead &amp; Product Owner, team of 4</p>
   <p><strong>Problem.</strong> At midnight, a baby under 12 months has a fever, a cough, or is vomiting. Parents don't know whether to call 115, see a doctor, or watch at home, and a general chatbot can reassure them when it shouldn't.</p>
