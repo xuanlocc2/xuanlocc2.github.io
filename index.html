@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nguyễn Văn Xuân Lộc · AI Builder</title>
+<meta name="description" content="I take real problems from user interviews to working LLM products. PACC (Top 10, AI in Action Cohort 4), BHYT Order Assistant (Vinmec), GeoPACT (MICCAI 2026 BIC-MAC, shared 1st place).">
+<meta property="og:title" content="Nguyễn Văn Xuân Lộc · AI Builder">
+<meta property="og:description" content="LLM products for real problems: infant triage chatbot, insurance check for doctors, and a MICCAI 2026 challenge win.">
+<style>
+  /* ===== TRANG TRÍ: đổi màu, font, bo góc ở đây ===== */
+  :root {
+    --bg: #f4f3ef;        /* nền trang */
+    --card: #ffffff;      /* nền thẻ */
+    --fg: #1d1d1f;        /* chữ chính */
+    --muted: #63666a;     /* chữ phụ */
+    --line: #e3e1dc;      /* viền */
+    --accent: #0f6e6e;    /* màu nhấn */
+    --chip: #e8f1f1;      /* nền nhãn nhỏ */
+    --radius: 16px;       /* bo góc thẻ */
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #121314; --card: #1b1d1f; --fg: #ececec; --muted: #a0a4a8;
+            --line: #2c2e30; --accent: #5cc2c2; --chip: #1f2f2f; }
+  }
+  /* ===== Bố cục ===== */
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 var(--font); }
+  main { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 4px; }
+  h2 { font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 12px; }
+  h3 { font-size: 1.2rem; line-height: 1.3; margin: 0 0 6px; }
+  p { margin: 0 0 10px; }
+  ul { padding-left: 20px; margin: 0 0 12px; }
+  li { margin-bottom: 6px; }
+  .muted { color: var(--muted); }
+  .section-title { margin: 36px 0 14px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .span-2 { grid-column: span 2; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } .span-2 { grid-column: auto; } }
+
+  .intro .lead { font-size: 1.1rem; }
+  .avatar { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; float: right; margin-left: 16px; }
+  .links { display: flex; flex-direction: column; gap: 6px; overflow-wrap: anywhere; }
+  .stat { display: flex; gap: 12px; align-items: baseline; margin-bottom: 10px; }
+  .stat b { color: var(--accent); font-size: 1.3rem; min-width: 74px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+  .chips li { background: var(--chip); border-radius: 999px; padding: 2px 10px; font-size: .85rem; margin: 0; }
+
+  /* Thẻ project: bấm để mở chi tiết */
+  .project { text-align: left; font: inherit; color: inherit; cursor: pointer; display: flex; flex-direction: column;
+             transition: transform .15s, border-color .15s; }
+  .project:hover, .project:focus-visible { transform: translateY(-3px); border-color: var(--accent); }
+  .badge { font-weight: 600; color: var(--accent); font-size: .85rem; margin-bottom: 8px; }
+  .project .more { margin-top: auto; padding-top: 12px; color: var(--accent); font-weight: 600; font-size: .95rem; }
+
+  /* Popup chi tiết project */
+  dialog { border: none; border-radius: var(--radius); padding: 0; max-width: 760px; width: calc(100% - 32px);
+           background: var(--card); color: var(--fg); }
+  dialog::backdrop { background: rgb(0 0 0 / .45); }
+  .detail { padding: 28px; }
+  .detail .meta { color: var(--muted); font-size: .95rem; margin-bottom: 16px; }
+  .close { float: right; font: inherit; font-size: 1.4rem; line-height: 1; background: none; border: none;
+           color: var(--muted); cursor: pointer; padding: 4px 8px; }
+  footer { margin-top: 36px; font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+
+<!-- ===== GIỚI THIỆU ===== -->
+<div class="grid">
+  <section class="card intro span-2">
+    <!-- Ảnh đại diện: đặt file avatar.jpg cạnh index.html rồi bỏ comment dòng dưới -->
+    <!-- <img class="avatar" src="avatar.jpg" alt="Nguyễn Văn Xuân Lộc"> -->
+    <h1>Nguyễn Văn Xuân Lộc</h1>
+    <p class="muted">AI builder · Product Owner · Vietnam</p>
+    <p class="lead">I take a real problem from user interviews to a working LLM product. I use rules where a wrong answer is dangerous and AI where it helps, and I build with AI coding agents checked by tests.</p>
+  </section>
+
+  <section class="card">
+    <h2>Contact</h2>
+    <div class="links">
+      <a href="mailto:nguyen.vanxuanloc1102@gmail.com">nguyen.vanxuanloc1102@gmail.com</a>
+      <a href="https://github.com/xuanlocc2">github.com/xuanlocc2</a>
+      <a href="https://www.linkedin.com/in/xuanlocc1">linkedin.com/in/xuanlocc1</a>
+    </div>
+  </section>
+
+  <!-- ===== HỌC TẬP ===== -->
+  <section class="card">
+    <h2>Education</h2>
+    <h3>University of Science, VNU-HCM</h3>
+    <p>B.Sc. in Information Technology<br><span class="muted">2022 – 2026 · GPA 3.28 · Graduation pending</span></p>
+    <p>English: VSTEP Level 4 (B2)</p>
+  </section>
+
+  <section class="card">
+    <h2>Highlights</h2>
+    <div class="stat"><b>1st</b><span>MICCAI 2026 BIC-MAC Challenge (shared), co-first author</span></div>
+    <div class="stat"><b>Top 10</b><span>AI in Action Cohort 4, as team lead &amp; PO</span></div>
+    <div class="stat"><b>31</b><span>bottlenecks mapped on site at Vinmec</span></div>
+  </section>
+
+  <section class="card">
+    <h2>Skills</h2>
+    <p><strong>Product:</strong> user interviews, on-site observation, PRD, specs, acceptance criteria</p>
+    <p><strong>LLM apps:</strong> OpenAI API, LangGraph, strict JSON schemas, RAG (pgvector), guardrails</p>
+    <p><strong>Engineering:</strong> Python, FastAPI, Next.js, PostgreSQL, PyTorch, pytest, Playwright, Claude Code</p>
+  </section>
+</div>
+
+<!-- ===== PROJECTS: mỗi thẻ có data-open="id của popup bên dưới" ===== -->
+<h2 class="section-title">Projects · click a card for details</h2>
+<div class="grid">
+  <button class="card project" data-open="geopact">
+    <span class="badge">MICCAI 2026 · Shared 1st place</span>
+    <h3>GeoPACT</h3>
+    <p class="muted">Multimodal pseudo-CT for PET attenuation correction. Organ bias cut by 53.4% vs. the baseline.</p>
+    <ul class="chips"><li>PyTorch</li><li>3D U-Net</li><li>STIR</li></ul>
+    <span class="more">View details →</span>
+  </button>
+
+  <button class="card project" data-open="pacc">
+    <span class="badge">Top 10 · AI in Action Cohort 4</span>
+    <h3>PACC</h3>
+    <p class="muted">Night-time triage chatbot for parents of infants. A rule engine sets urgency; AI only reads.</p>
+    <ul class="chips"><li>FastAPI</li><li>LangGraph</li><li>Next.js</li></ul>
+    <span class="more">View details →</span>
+  </button>
+
+  <button class="card project" data-open="bhyt">
+    <span class="badge">VinUni × Vinmec · FDE intern</span>
+    <h3>BHYT Order Assistant</h3>
+    <p class="muted">Tells doctors which ordered tests health insurance covers, with the legal text behind each answer.</p>
+    <ul class="chips"><li>Python</li><li>YAML rules</li><li>OpenAI</li></ul>
+    <span class="more">View details →</span>
+  </button>
+</div>
+
+<footer class="muted">Updated December 2026</footer>
+</main>
+
+<!-- ===== CHI TIẾT PROJECT (popup) ===== -->
+<dialog id="geopact" aria-labelledby="geopact-title"><div class="detail">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <span class="badge">MICCAI 2026 BIC-MAC Challenge · Shared 1st place</span>
+  <h3 id="geopact-title">GeoPACT: multimodal pseudo-CT for PET attenuation correction</h3>
+  <p class="meta">2026 · Undergraduate team DreamLab · Co-first author</p>
+  <p>PET scans need a CT-based attenuation map to give correct numbers. GeoPACT synthesizes a whole-body pseudo-CT from non-attenuation-corrected PET, Dixon MRI, and a 2D topogram instead.</p>
+  <ul>
+    <li>Geometry-anchored 3D Residual U-Net (20.6M parameters): NAC-PET is the spatial anchor, and topogram and MRI features join through gated residual fusion.</li>
+    <li>Coordinate conditioning, FiLM whole-body context, stratified 3D patch sampling, and a differentiable PET-response surrogate (HU-to-μ, line-integral projections, organ-bias loss) trained with a loss curriculum.</li>
+    <li>Final test vs. the organizer's 3D U-Net baseline: organ bias 3.93% → 1.83% (−53.4%), whole-body SUV MAE −41.8%, brain outlier score −89.1%. Ranked 1st on organ bias and SUV MAE.</li>
+  </ul>
+  <p><a href="https://www.researchgate.net/publication/412872148">Paper (preprint)</a> · <a href="https://github.com/xuanlocc2/geoPact">Code</a> · <span class="muted">Extended journal version in preparation</span></p>
+  <ul class="chips"><li>PyTorch</li><li>3D U-Net</li><li>STIR</li><li>Apptainer</li><li>H100 / A40</li></ul>
+</div></dialog>
+
+<dialog id="pacc" aria-labelledby="pacc-title"><div class="detail">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <span class="badge">Top 10 project · AI in Action Cohort 4</span>
+  <h3 id="pacc-title">PACC: a night-time triage chatbot for parents of infants</h3>
+  <p class="meta">Sep – Oct 2026 · Team lead &amp; Product Owner, team of 4</p>
+  <p><strong>Problem.</strong> At midnight, a baby under 12 months has a fever, a cough, or is vomiting. Parents don't know whether to call 115, see a doctor, or watch at home, and a general chatbot can reassure them when it shouldn't.</p>
+  <p><strong>Product rule.</strong> Only a rule engine sets urgency. AI extracts facts and answers questions with citations. It can raise urgency, never lower it. If anything fails, the app shows 115, never "home care".</p>
+  <p><strong>What I did.</strong></p>
+  <ul>
+    <li>Wrote the PRD and workflow contract, defined the P0 complaints for ages 0–12 months, and signed off 25 of 28 MVP specs.</li>
+    <li>Built the core emergency chat pipeline as fixed steps, not a free agent: PII redaction → Vietnamese keyword layer (slang, missing diacritics, negation, hypotheticals) → one LLM call with a strict schema → validator that requires a verbatim quote for every fact → rule engine → cited RAG answer.</li>
+    <li>Top committer (~320 of 548 commits), most of them written with Claude Code. Wrote the team's agent rules (CLAUDE.md). ~100 pytest and Playwright test files, CI on GitHub Actions.</li>
+  </ul>
+  <p><a href="https://drive.google.com/file/d/1Roisg5CD41TOwvBu0LtD9lpnG861EodC/view">Demo video</a> · <span class="muted">Code: team repository (private, available on request)</span></p>
+  <ul class="chips"><li>Python</li><li>FastAPI</li><li>LangGraph</li><li>OpenAI</li><li>PostgreSQL + pgvector</li><li>Next.js</li><li>Playwright</li></ul>
+</div></dialog>
+
+<dialog id="bhyt" aria-labelledby="bhyt-title"><div class="detail">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <span class="badge">VinUni × Vinmec AI Sprint · FDE intern</span>
+  <h3 id="bhyt-title">BHYT Order Assistant: insurance check at the moment a doctor orders tests</h3>
+  <p class="meta">Oct – Dec 2026 · Pediatrics Center, Vinmec Times City · 2-person team, I led the solution</p>
+  <p><strong>Discovery.</strong> We spent days on site, interviewed doctors, nurses, and front desk staff, and mapped 18 patient flows and 31 bottlenecks. The top pain: doctors tick health-insurance (BHYT) coverage for ~3,000 lab and imaging services from memory or an Excel file, and wrong ticks are rejected months later.</p>
+  <p><strong>Pivot.</strong> The first idea, an audit tool for insurance staff, had no user: the hospital has no such team. I moved the product to the doctor's ordering screen, the one place where an error can still be fixed before the claim goes out.</p>
+  <p><strong>The product.</strong> Each ordered line gets one of four states (eligible, eligible with evidence the AI found, needs review, not covered), a one-line reason, and a "Why?" panel with the legal text and a clause-by-clause checklist. The doctor always confirms. Overriding a warning asks for a quick reason and never blocks.</p>
+  <ul>
+    <li>Rules from health-ministry circulars live in YAML (parsed from the official PDFs with PyMuPDF). The code holds no thresholds, and every value records its source.</li>
+    <li>An LLM reads only the free-text clauses of the anonymized exam note. Each quote must match the note word for word, or the clause counts as not found. AI alone can never mark a line eligible or not covered.</li>
+    <li>Missing data gives "needs review", never "eligible". Every decision goes to an append-only log. Wrote the PRD (14 acceptance criteria) and ~55 test cases.</li>
+  </ul>
+  <p><a href="https://github.com/xuanlocc2/health-insurance-order-assistant">Code and documents</a></p>
+  <ul class="chips"><li>Python</li><li>FastAPI</li><li>OpenAI</li><li>YAML rule engine</li><li>PyMuPDF</li><li>pytest</li></ul>
+</div></dialog>
+
+<script>
+  // Bấm thẻ project -> mở popup; bấm ra ngoài popup, nút × hoặc Esc -> đóng.
+  document.querySelectorAll('[data-open]').forEach(b =>
+    b.addEventListener('click', () => document.getElementById(b.dataset.open).showModal()));
+  document.querySelectorAll('dialog').forEach(d =>
+    d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+</script>
+</body>
+</html>
